@@ -1,0 +1,27 @@
+---
+import { castHtml, START } from '../lib/pundits.js';
+---
+<section id="cast" class="alt">
+  <div class="wrap">
+    <h2>Meet the pundits</h2>
+    <p class="lead">Different countries, different clubs, one shared hatred of bad refereeing.</p>
+    <div class="cast" id="castGrid" set:html={castHtml(START)}></div>
+    <p class="hint">Tap a pundit to change their mood.</p>
+  </div>
+</section>
+
+<script>
+  import { MOODS, START, castHtml, heroHtml } from '../lib/pundits.js';
+  const mood = [...START];
+  const grid = document.getElementById('castGrid');
+  const hero = document.getElementById('heroSvg');
+  grid.addEventListener('click', (e) => {
+    const b = e.target.closest('.pc');
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    mood[i] = (mood[i] + 1) % MOODS.length;
+    grid.innerHTML = castHtml(mood);
+    if (hero) hero.innerHTML = heroHtml(mood);
+    grid.querySelector(`[data-i="${i}"]`)?.focus();
+  });
+</script>
