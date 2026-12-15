@@ -1,0 +1,24 @@
+---
+import { CONFIG } from '../config.js';
+import { MAIN, MOODS } from '../lib/characters.js';
+const xs = [10, 120, 230], ys = [34, 22, 34];
+---
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Three pundits. One table. Zero chill.</h1>
+      <p>Funny animated football recaps after the final whistle. Top 5 leagues, Europe, the World Cup and AFCON, roasted by rival fans from around the world.</p>
+      <div class="btns">
+        <a class="btn" href="#watch">Watch the latest</a>
+        <a class="btn red" href={`${CONFIG.channelUrl}?sub_confirmation=1`} target="_blank" rel="noopener">Subscribe on YouTube</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 360 270" role="img" aria-label="Chidi, Marco and Big Dave, three cartoon football pundits, sitting around a table">
+      {MAIN.map((c, i) => <image id={`hero-${c.id}`} href={`/characters/${c.id}-${MOODS[c.mood]}.webp`} x={xs[i]} y={ys[i]} width="120" height="144" />)}
+      <ellipse cx="180" cy="226" rx="170" ry="40" fill="#111A16" />
+      <ellipse cx="180" cy="220" rx="165" ry="46" fill="#D6A81E" stroke="#111A16" stroke-width="5" />
+      <ellipse cx="180" cy="210" rx="165" ry="46" fill="#FFD23F" stroke="#111A16" stroke-width="5" />
+      <ellipse cx="180" cy="208" rx="138" ry="32" fill="#1F6B4A" stroke="#111A16" stroke-width="5" />
+    </svg>
+  </div>
+</div>

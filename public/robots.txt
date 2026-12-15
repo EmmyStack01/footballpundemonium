@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://footballpundemonium.pages.dev/sitemap.xml

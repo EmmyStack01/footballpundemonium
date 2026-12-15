@@ -1,0 +1,21 @@
+---
+const shows = [
+  { t: 'Weekend Roundtable', d: 'Three pundits, one table, every big result roasted.', s: 'Now showing' },
+  { t: 'The Cypher', d: 'Rival fans settle it with rap battles and stat-powered bars.', s: 'Now showing' },
+  { t: 'VAR Court', d: 'The table argues over the weekend’s most controversial decisions and delivers a verdict.', s: 'Coming soon' },
+  { t: 'Transfer Circus', d: 'Rumours rated by the Rumor-O-Meter, with zero respect for sources.', s: 'Coming soon' },
+  { t: 'Predictions League', d: 'The pundits predict the scores, and you play along in the comments.', s: 'Coming soon' },
+  { t: 'Two Tables', d: 'Two groups of pundits, two arguments, one cut-away at the worst moment.', s: 'Coming soon' },
+];
+---
+<section id="shows">
+  <div class="wrap">
+    <h2>What we make</h2>
+    <p class="lead">Funny football content for fans of the Premier League, La Liga, Serie A, the Champions League, the World Cup and AFCON, in Shorts and full episodes.</p>
+    <div class="cols">
+      {shows.map((x) => (
+        <div class="box"><h3>{x.t}</h3><p>{x.d}</p><p class="badge">{x.s}</p></div>
+      ))}
+    </div>
+  </div>
+</section>

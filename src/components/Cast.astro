@@ -1,0 +1,45 @@
+---
+import { MAIN, BENCH, MOODS } from '../lib/characters.js';
+const card = (c) => c;
+---
+<section id="cast" class="alt">
+  <div class="wrap">
+    <h2>Meet the pundits</h2>
+    <p class="lead">Different countries, different clubs, one shared hatred of bad refereeing.</p>
+    <div class="cast">
+      {MAIN.map((c) => (
+        <button class="pc" data-id={c.id} data-mood={c.mood} aria-label={`${c.name}, tap to change mood`}>
+          <div class="a"><img src={`/characters/${c.id}-${MOODS[c.mood]}.webp`} width="400" height="480" alt={`${c.name}, ${c.tag}`} loading="lazy" /></div>
+          <div class="t"><h3>{c.name}</h3><p><b>{c.tag}</b></p><p>{c.desc}</p></div>
+        </button>
+      ))}
+    </div>
+    <p class="hint">Tap a pundit to change their mood.</p>
+
+    <h2 id="bench" style="margin-top:48px">The bench</h2>
+    <p class="lead">Three more pundits who take a seat at the table in different shows. Real Madrid vs Barcelona. Liverpool vs United. Brazil vs Argentina. Somebody is always about to start an argument.</p>
+    <div class="cast">
+      {BENCH.map((c) => (
+        <button class="pc" data-id={c.id} data-mood={c.mood} aria-label={`${c.name}, tap to change mood`}>
+          <div class="a"><img src={`/characters/${c.id}-${MOODS[c.mood]}.webp`} width="400" height="480" alt={`${c.name}, ${c.tag}`} loading="lazy" /></div>
+          <div class="t"><h3>{c.name}</h3><p><b>{c.tag}</b></p><p>{c.desc}</p></div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { MOODS } from '../lib/characters.js';
+  document.querySelectorAll('.pc').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const next = (Number(btn.dataset.mood) + 1) % MOODS.length;
+      btn.dataset.mood = String(next);
+      const src = `/characters/${id}-${MOODS[next]}.webp`;
+      btn.querySelector('img').src = src;
+      const hero = document.getElementById(`hero-${id}`);
+      if (hero) hero.setAttribute('href', src);
+    });
+  });
+</script>
