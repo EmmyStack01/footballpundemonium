@@ -1,0 +1,44 @@
+---
+import { MAIN, BENCH, REFEREE, MOODS } from '../lib/characters.js';
+---
+<section id="cast" class="alt">
+  <div class="wrap">
+    <h2>Meet the pundits</h2>
+    <p class="lead">Six countries, six clubs, one shared hatred of bad refereeing. Somebody is always about to start an argument.</p>
+    <div class="cast">
+      {[...MAIN, ...BENCH].map((c) => (
+        <button class="pc" data-id={c.id} data-mood={c.mood} aria-label={`${c.name}, tap to change mood`}>
+          <div class="a"><img src={`/characters/${c.id}-${MOODS[c.mood]}.webp`} width="400" height="480" alt={`${c.name}, ${c.tag}`} loading="lazy" /></div>
+          <div class="t"><h3>{c.name}</h3><p><b>{c.tag}</b></p><p>{c.desc}</p></div>
+        </button>
+      ))}
+    </div>
+    <p class="hint">Tap a pundit to change their mood.</p>
+
+    <h2 style="margin-top:48px">And the Referee</h2>
+    <p class="lead">Not one of the six. He turns up, makes a decision nobody asked for and leaves everyone angrier.</p>
+    <div class="cast" style="max-width:300px">
+      {[REFEREE].map((c) => (
+        <button class="pc" data-id={c.id} data-mood={c.mood} aria-label={`${c.name}, tap to change mood`}>
+          <div class="a"><img src={`/characters/${c.id}-${MOODS[c.mood]}.webp`} width="400" height="480" alt={`${c.name}, ${c.tag}`} loading="lazy" /></div>
+          <div class="t"><h3>{c.name}</h3><p><b>{c.tag}</b></p><p>{c.desc}</p></div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { MOODS } from '../lib/characters.js';
+  document.querySelectorAll('.pc').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const next = (Number(btn.dataset.mood) + 1) % MOODS.length;
+      btn.dataset.mood = String(next);
+      const src = `/characters/${id}-${MOODS[next]}.webp`;
+      btn.querySelector('img').src = src;
+      const hero = document.getElementById(`hero-${id}`);
+      if (hero) hero.setAttribute('href', src);
+    });
+  });
+</script>

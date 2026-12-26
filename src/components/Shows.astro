@@ -1,0 +1,23 @@
+---
+const shows = [
+  { t: 'Match and news', d: 'Recaps, previews and the stories everyone is arguing about.', s: 'Now showing' },
+  { t: 'Games and quizzes', d: 'Drop a Finger, Yes or No, and Real or Fake? Play along and post your score.', s: 'Now showing' },
+  { t: 'Football stories', d: 'On This Day, plus Don’t Interrupt: a great story, ruined halfway by a pundit.', s: 'Now showing' },
+  { t: 'Debates and rankings', d: 'Head to Head, Top 5 Fight and One Must Go. The table fights, you pick the side.', s: 'New' },
+  { t: 'Pundit comedy', d: 'Rap battles, Dave’s feelings and the Referee making things worse.', s: 'Now showing' },
+  { t: 'Long videos', d: 'Deep dives and countdowns that build to a reveal, with the whole table arguing.', s: 'Now showing' },
+  { t: 'Specials', d: 'Christmas musicals, Build the Perfect Player and Team of the Year with your picks.', s: 'Now showing' },
+  { t: 'More on the way', d: 'VAR Court, Transfer Circus and a Predictions League.', s: 'Coming soon' },
+];
+---
+<section id="shows">
+  <div class="wrap">
+    <h2>What we make</h2>
+    <p class="lead">Funny football content for fans of the Premier League, La Liga, Serie A, the Champions League, the World Cup and AFCON, in Shorts and longer videos.</p>
+    <div class="cols">
+      {shows.map((x) => (
+        <div class="box"><h3>{x.t}</h3><p>{x.d}</p><p class="badge">{x.s}</p></div>
+      ))}
+    </div>
+  </div>
+</section>

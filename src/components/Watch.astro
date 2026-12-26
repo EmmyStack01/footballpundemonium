@@ -1,0 +1,20 @@
+---
+import { CONFIG } from '../config.js';
+---
+<section id="watch">
+  <div class="wrap">
+    <h2>Latest videos</h2>
+    <p class="lead">Recaps, games and arguments. Hit play, then tell the pundits they're wrong on YouTube.</p>
+    <div class="video">
+      <iframe
+        src={`https://www.youtube.com/embed/videoseries?list=${CONFIG.uploadsId}`}
+        title="Latest Football Pundemonium videos"
+        allow="accelerometer; encrypted-media; picture-in-picture"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+    <p style="margin-top:18px"><a class="btn" href={`${CONFIG.channelUrl}/videos`} target="_blank" rel="noopener">See all videos on YouTube</a></p>
+  </div>
+</section>

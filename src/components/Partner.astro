@@ -1,0 +1,21 @@
+<section id="partner">
+  <div class="wrap">
+    <h2>Work with Pundemonium</h2>
+    <p class="lead">Brands, apps and clubs: put your name in front of football fans who stay for the jokes. We keep things fun, honest and never spammy.</p>
+    <div class="cols">
+      <div class="box"><h3>Sponsored segments</h3><p>A short, funny mention built into a recap in the pundits' own voices.</p></div>
+      <div class="box"><h3>Collaborations</h3><p>Creators, podcasts and fan channels: let's put our characters in your world.</p></div>
+      <div class="box"><h3>Custom episodes</h3><p>A recap or preview made around your launch, event or campaign.</p></div>
+    </div>
+    <p style="margin-top:22px"><a class="btn" href="#contact" data-type="Sponsorship">Send a sponsorship inquiry</a></p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-type]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const sel = document.getElementById('type');
+      if (sel) sel.value = a.dataset.type;
+    })
+  );
+</script>
