@@ -1,0 +1,33 @@
+---
+import { CONFIG } from '../config.js';
+---
+<section id="watch">
+  <div class="wrap">
+    <h2>Latest videos</h2>
+    <p class="lead">Recaps, games and arguments. Hit play, then tell the pundits they're wrong on YouTube.</p>
+    <div class="video">
+      <iframe
+        id="latest-video"
+        src={`https://www.youtube.com/embed/${CONFIG.featuredVideoId}`}
+        title="Latest Football Pundemonium video"
+        allow="accelerometer; encrypted-media; picture-in-picture"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+    <p style="margin-top:18px"><a class="btn" href={`${CONFIG.channelUrl}/videos`} target="_blank" rel="noopener">See all videos on YouTube</a></p>
+  </div>
+</section>
+<script>
+  // The featured video is already showing; swap in the newest upload only if we get one.
+  fetch('/api/latest')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      const frame = document.getElementById('latest-video') as HTMLIFrameElement | null;
+      if (frame && data?.id && !frame.src.endsWith(data.id)) {
+        frame.src = `https://www.youtube.com/embed/${data.id}`;
+      }
+    })
+    .catch(() => {});
+</script>
