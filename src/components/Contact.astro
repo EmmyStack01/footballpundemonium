@@ -64,7 +64,7 @@ import { CONFIG } from '../config.js';
         throw new Error(data?.errors?.map((x: { message: string }) => x.message).join(', ') || data?.error || 'error ' + r.status);
       }
       form.reset();
-      say("Sent! Thanks, we'll get back to you.");
+      say(`Sent! Thanks. We'll reply by email to ${fd.get('email')}, so check your inbox and spam folder.`);
     } catch (err) {
       say('Not sent: ' + (err as Error).message + '. Please try again.');
     } finally {
